@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!-- Объявление типа документа HTML5 -->
+<html lang="ru">
+<!-- Начало HTML-документа с указанием языка - русский -->
+<head>
+    <!-- Секция заголовка документа (метаданные, стили, скрипты) -->
+    <meta charset="UTF-8">
+    <!-- Установка кодировки UTF-8 для поддержки русских символов -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Настройка адаптивности для мобильных устройств -->
+    <title>Chordify - Гитара и аккорды</title>
+    <!-- Заголовок страницы, отображается во вкладке браузера -->
+
+    <!-- Подключение CSS файлов стилей -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <!-- Основной файл стилей -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tuner.css') }}">
+    <!-- Стили для тюнера -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+    <!-- Стили для игрового режима -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chords.css') }}">
+    <!-- Стили для библиотеки аккордов -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modal.css') }}">
+    <!-- Стили для модальных окон -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <!-- Стили для адаптивного дизайна -->
+</head>
+<body>
+    <!-- Начало тела документа (видимое содержимое страницы) -->
+
+    <!-- Верхняя панель -->
+    <div class="top-panel">
+        <!-- Контейнер верхней панели с классом для стилизации -->
+
+
+        <button class="auto-btn" id="autoBtn">AUTO</button>
+        <!-- Кнопка переключения между AUTO/MANUAL режимами тюнера -->
+        <div class="app-title">Chordify</div>
+        <!-- Название приложения -->
+    </div>
+
+    <!-- Инструкция сверху -->
+    <div class="top-instruction-panel">
+        <!-- Панель с инструкциями для тюнера -->
+        <div class="instruction-text" id="instructionText">
+            <!-- Текстовый блок для инструкций -->
+            Дерните струну для настройки
+            <!-- Стандартное сообщение-инструкция -->
+        </div>
+        <div class="direction-arrows">
+            <!-- Контейнер для стрелок направления настройки -->
+            <div class="arrow up">↑ ПОДТЯНУТЬ</div>
+            <!-- Стрелка вверх - указание подтянуть струну -->
+            <div class="arrow down">↓ ОСЛАБИТЬ</div>
+            <!-- Стрелка вниз - указание ослабить струну -->
+        </div>
+    </div>
+
+    <!-- Основной контент ТЮНЕРА -->
+    <div class="main-content" id="tuner-content">
+        <!-- Основной контейнер для контента тюнера -->
+
+        <!-- Левая колонка с кнопками струн -->
+        <div class="strings-left">
+            <!-- Контейнер для кнопок струн слева -->
+            <button class="string-side-btn" data-note="D">D</button>
+            <!-- Кнопка для струны D с атрибутом data-note для JavaScript -->
+            <button class="string-side-btn" data-note="A">A</button>
+            <!-- Кнопка для струны A -->
+            <button class="string-side-btn" data-note="E2">E</button>
+            <!-- Кнопка для 6-й струны E (обозначена как E2) -->
+        </div>
+
+        <!-- Центральная часть -->
+        <div class="center-panel">
+            <!-- Центральная панель тюнера -->
+
+            <!-- Частота и нота -->
+            <div class="frequency-display">
+                <!-- Контейнер для отображения частоты и ноты -->
+                <div class="frequency-wrapper">
+                    <!-- Обертка для частоты -->
+                    <span class="frequency" id="frequency">--</span>
+                    <!-- Отображение текущей частоты (Hz) -->
+                    <span class="hz-label">Hz</span>
+                    <!-- Метка "Hz" -->
+                </div>
+                <div class="note" id="note">--</div>
+                <!-- Отображение текущей ноты -->
+            </div>
+
+            <!-- Картинка гитары -->
+            <div class="guitar-image">
+                <!-- Контейнер для изображения гитары -->
+                <img src="{{ url_for('static', filename='image/guitar.png') }}" alt="Гитара" class="guitar-img">
+                <!-- Изображение гитары с альтернативным текстом -->
+            </div>
+        </div>
+
+        <!-- Правая колонка с кнопками струн -->
+        <div class="strings-right">
+            <!-- Контейнер для кнопок струн справа -->
+            <button class="string-side-btn" data-note="G">G</button>
+            <!-- Кнопка для струны G -->
+            <button class="string-side-btn" data-note="B">B</button>
+            <!-- Кнопка для струны B -->
+            <button class="string-side-btn" data-note="E4">E</button>
+            <!-- Кнопка для 1-й струны E (обозначена как E4) -->
+        </div>
+    </div>
+
+    <!-- Контент тренажера -->
+    <div id="songs-content" class="tab-content" style="display: none;">
+        <!-- Контейнер для игрового режима, изначально скрыт -->
+        <div class="game-container">
+            <!-- Основной контейнер игры -->
+
+            <div class="game-header">
+                <!-- Заголовок игрового режима -->
+                <h3>🎵 Тренировка аккордов</h3>
+                <!-- Заголовок игры с эмодзи -->
+                <p>Сыграйте последовательность аккордов как можно быстрее!</p>
+                <!-- Описание игры -->
+            </div>
+
+            <div class="game-controls">
+                <!-- Контейнер для элементов управления игры -->
+                <select id="gameMode" class="game-mode-select">
+                    <!-- Выпадающий список для выбора уровня сложности -->
+                    <option value="beginner">🎵 Легкий</option>
+                    <!-- Опция для начинающего уровня -->
+                    <option value="intermediate">🎸 Средний</option>
+                    <!-- Опция для среднего уровня -->
+                    <option value="advanced">🔥 Сложный</option>
+                    <!-- Опция для сложного уровня -->
+                    <option value="pro">🚀 Продвинутый</option>
+                    <!-- Опция для продвинутого уровня -->
+                </select>
+                <button id="startGameBtn" class="game-start-btn">🎮 Начать игру</button>
+                <!-- Кнопка начала игры -->
+                <button id="stopGameBtn" class="game-stop-btn" style="display: none;">⏹️ Остановить</button>
+                <!-- Кнопка остановки игры, изначально скрыта -->
+                <!-- Новая кнопка повторения аккорда -->
+            </div>
+
+            <div class="game-display">
+                <!-- Контейнер для отображения информации об игре -->
+                <div class="timer-section">
+                    <!-- Секция таймера -->
+                    <div class="timer-label">Время:</div>
+                    <!-- Заголовок для таймера -->
+                    <div class="timer" id="gameTimer">00:00</div>
+                    <!-- Отображение времени игры -->
+                </div>
+
+                <div class="chord-section">
+                    <!-- Секция текущего аккорда -->
+                    <div class="current-chord-label">Текущий аккорд:</div>
+                    <!-- Заголовок для текущего аккорда -->
+                    <div class="current-chord" id="currentChord">-</div>
+                    <!-- Отображение текущего аккорда -->
+                </div>
+
+                <div class="progress-section">
+                    <!-- Секция прогресса -->
+                    <div class="progress-label">Прогресс:</div>
+                    <!-- Заголовок для прогресса -->
+                    <div class="progress" id="gameProgress">0/0</div>
+                    <!-- Отображение прогресса игры -->
+                </div>
+            </div>
+
+            <div class="sequence-section">
+                <!-- Секция последовательности аккордов -->
+                <div class="sequence-label">Последовательность аккордов:</div>
+                <!-- Заголовок для последовательности -->
+                <div class="chord-sequence" id="chordSequence"></div>
+                <!-- Контейнер для отображения последовательности аккордов -->
+            </div>
+
+            <div class="game-instruction">
+                <!-- Блок с инструкциями для игры -->
+                <p>🎸 Дерните струны и сыграйте показанный аккорд. Программа автоматически перейдет к следующему!</p>
+                <!-- Инструкция по игре -->
+                <p>🔊 Убедитесь, что микрофон включен и находится рядом с гитарой</p>
+                <!-- Инструкция по микрофону -->
+            </div>
+
+            <div class="game-result" id="gameResult"></div>
+            <!-- Контейнер для отображения результатов игры -->
+
+            <!-- Уведомления -->
+            <div id="gameNotification" class="game-notification" style="display: none;"></div>
+            <!-- Контейнер для уведомлений игры, изначально скрыт -->
+        </div>
+    </div>
+
+    <!-- Контент библиотеки аккордов -->
+    <div id="chords-content" class="tab-content" style="display: none;">
+        <!-- Контейнер для библиотеки аккордов, изначально скрыт -->
+        <div class="chords-container">
+            <!-- Основной контейнер библиотеки аккордов -->
+
+            <div class="chords-header">
+                <!-- Заголовок библиотеки аккордов -->
+                <h3>Библиотека аккордов</h3>
+                <!-- Заголовок раздела -->
+                <div class="chords-controls">
+                    <!-- Контейнер для элементов управления библиотекой -->
+                    <input type="text" id="chordSearch" placeholder="Поиск аккордов..." class="search-input">
+                    <!-- Поле поиска аккордов -->
+                    <select id="categoryFilter" class="category-select">
+                        <!-- Выпадающий список фильтра по категориям -->
+                        <option value="all">Все типы</option>
+                        <!-- Опция "все категории" -->
+                        <option value="major">Мажорные</option>
+                        <!-- Опция для мажорных аккордов -->
+                        <option value="minor">Минорные</option>
+                        <!-- Опция для минорных аккордов -->
+                        <option value="seventh">Септаккорды</option>
+                        <!-- Опция для септаккордов -->
+                        <option value="barre">Баррэ</option>
+                        <!-- Опция для аккордов с баррэ -->
+                    </select>
+                    <select id="difficultyFilter" class="difficulty-select">
+                        <!-- Выпадающий список фильтра по сложности -->
+                        <option value="0">Любая сложность</option>
+                        <!-- Опция "любая сложность" -->
+                        <option value="1">Простая</option>
+                        <!-- Опция для простых аккордов -->
+                        <option value="2">Средняя</option>
+                        <!-- Опция для аккордов средней сложности -->
+                        <option value="3">Сложная</option>
+                        <!-- Опция для сложных аккордов -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="chords-content">
+                <!-- Контейнер для содержимого библиотеки аккордов -->
+                <div id="chordsLoading" class="loading">Загрузка аккордов...</div>
+                <!-- Сообщение о загрузке аккордов -->
+                <div id="chordsGrid" class="chords-grid">
+                    <!-- Сетка для отображения аккордов -->
+                    <!-- Аккорды будут загружаться через JavaScript -->
+                </div>
+                <div id="noChords" class="no-chords" style="display: none;">
+                    <!-- Сообщение когда аккорды не найдены, изначально скрыто -->
+                    Аккорды не найдены
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для аккордов -->
+    <div id="chordModal" class="chord-modal" style="display: none;">
+        <!-- Модальное окно для детального просмотра аккорда, изначально скрыто -->
+        <div class="modal-content">
+            <!-- Контент модального окна -->
+            <span class="close-btn">&times;</span>
+            <!-- Кнопка закрытия модального окна (крестик) -->
+            <div class="modal-body">
+                <!-- Тело модального окна -->
+
+                <!-- Крупная схема аккорда сверху -->
+                <div class="chord-diagram-container">
+                    <!-- Контейнер для диаграммы аккорда -->
+                    <img id="chordImage" src="" alt="Схема аккорда" class="chord-diagram-img">
+                    <!-- Изображение диаграммы аккорда (src устанавливается через JS) -->
+                </div>
+
+                <!-- Новая структура: название + рука + сложность -->
+                <div class="chord-info-hand-container">
+                    <!-- Контейнер для информации об аккорде и изображения руки -->
+
+                    <!-- Название аккорда -->
+                    <div class="chord-name-section">
+                        <!-- Секция названия аккорда -->
+                        <h3 id="chordName">C</h3>
+                        <!-- Название аккорда (заполняется через JS) -->
+                    </div>
+
+                    <!-- Постановка руки по центру -->
+                    <div class="chord-hand-center-container">
+                        <!-- Контейнер для изображения постановки руки -->
+                        <img id="chordHandImage" src="" alt="Постановка руки" class="chord-hand-center-img">
+                        <!-- Изображение постановки руки (src устанавливается через JS) -->
+                    </div>
+
+                    <!-- Информация о сложности и категории -->
+                    <div class="chord-details-section">
+                        <!-- Секция с деталями аккорда -->
+                        <div class="chord-details">
+                            <!-- Контейнер для деталей аккорда -->
+                            <span class="chord-category-modal" id="chordCategory">Мажор</span>
+                            <!-- Категория аккорда (заполняется через JS) -->
+                            <span class="chord-difficulty-modal" id="chordDifficulty">
+                                <!-- Контейнер для отображения сложности -->
+                                <span class="difficulty-dot active"></span>
+                                <!-- Точка сложности (активная) -->
+                                <span class="difficulty-dot"></span>
+                                <!-- Точка сложности (неактивная) -->
+                                <span class="difficulty-dot"></span>
+                                <!-- Точка сложности (неактивная) -->
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно результатов игры -->
+    <div id="gameResultModal" class="result-modal" style="display: none;">
+        <!-- Модальное окно для результатов игры, изначально скрыто -->
+        <div class="result-content">
+            <!-- Контент модального окна результатов -->
+            <h2 class="result-title">🎉 Уровень пройден!</h2>
+            <!-- Заголовок результатов -->
+
+            <div class="result-stats">
+                <!-- Контейнер для статистики результатов -->
+                <div class="result-stat">
+                    <!-- Статистическая строка -->
+                    <span class="result-label">Время:</span>
+                    <!-- Метка для времени -->
+                    <span class="result-value" id="resultTime">00:00</span>
+                    <!-- Значение времени (заполняется через JS) -->
+                </div>
+                <div class="result-stat">
+                    <!-- Статистическая строка -->
+                    <span class="result-label">Аккордов:</span>
+                    <!-- Метка для количества аккордов -->
+                    <span class="result-value" id="resultChords">0</span>
+                    <!-- Значение количества аккордов (заполняется через JS) -->
+                </div>
+                <div class="result-stat">
+                    <!-- Статистическая строка -->
+                    <span class="result-label">Уровень:</span>
+                    <!-- Метка для уровня сложности -->
+                    <span class="result-value" id="resultLevel">Новичок</span>
+                    <!-- Значение уровня (заполняется через JS) -->
+                </div>
+            </div>
+
+            <div class="result-comment" id="resultComment">
+                <!-- Контейнер для комментария к результатам -->
+                Отличный результат!
+                <!-- Текст комментария (заполняется через JS) -->
+            </div>
+
+            <div class="result-actions">
+                <!-- Контейнер для кнопок действий -->
+                <button class="result-btn primary" id="playAgainBtn">🎮 Играть снова</button>
+                <!-- Кнопка "играть снова" -->
+                <button class="result-btn secondary" id="closeResultBtn">✕ Закрыть</button>
+                <!-- Кнопка "закрыть" -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Нижние вкладки -->
+    <div class="tabs-container">
+        <!-- Контейнер для вкладок навигации -->
+        <div class="tabs">
+            <!-- Контейнер для кнопок вкладок -->
+            <button class="tab-btn" data-tab="songs">ТРЕНАЖЕР</button>
+            <!-- Кнопка вкладки "тренажер" (игра) -->
+            <button class="tab-btn active" data-tab="tuner">ТЮНЕР</button>
+            <!-- Кнопка вкладки "тюнер" (активная по умолчанию) -->
+            <button class="tab-btn" data-tab="chords">АККОРДЫ</button>
+            <!-- Кнопка вкладки "аккорды" (библиотека) -->
+        </div>
+    </div>
+
+    <!-- Подключение JavaScript файлов -->
+    <script src="{{ url_for('static', filename='tuner.js') }}"></script>
+    <!-- Скрипт для работы тюнера -->
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+    <!-- Скрипт для работы игрового режима -->
+    <script src="{{ url_for('static', filename='chords.js') }}"></script>
+    <!-- Скрипт для работы библиотеки аккордов -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <!-- Главный скрипт приложения (инициализация и навигация) -->
+</body>
+</html>
+<!-- Конец HTML-документа -->

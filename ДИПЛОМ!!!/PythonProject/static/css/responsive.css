@@ -1,0 +1,310 @@
+/* responsive.css */
+/* Адаптивность для всех компонентов при разных размерах экрана */
+
+/* Общая адаптивность для экранов до 1024px */
+@media (max-width: 1024px) {
+    .main-content {
+        gap: 8px; /* Уменьшаем расстояние между элементами */
+        padding: 8px 15px; /* Уменьшаем внутренние отступы */
+    }
+
+    .strings-left, .strings-right {
+        width: 80px; /* Уменьшаем ширину боковых панелей */
+        gap: 12px; /* Уменьшаем расстояние между кнопками */
+    }
+
+    .string-side-btn {
+        width: 65px; /* Уменьшаем ширину кнопок струн */
+        height: 65px; /* Уменьшаем высоту кнопок струн */
+        font-size: 22px; /* Уменьшаем шрифт на кнопках */
+    }
+
+    .center-panel {
+        max-width: 650px; /* Уменьшаем максимальную ширину центральной панели */
+        gap: 8px; /* Уменьшаем расстояние между элементами */
+    }
+
+    .guitar-image {
+        max-width: 800px; /* Уменьшаем максимальную ширину изображения гитары */
+        height: 65vh; /* Высота 65% от высоты окна */
+    }
+}
+
+/* Адаптивность для экранов до 768px (планшеты) */
+@media (max-width: 768px) {
+    /* Тюнер */
+    .main-content {
+        flex-direction: column; /* Меняем направление на колонку */
+        gap: 8px;
+        padding: 5px 10px;
+    }
+
+    .strings-left, .strings-right {
+        flex-direction: row; /* Кнопки струн в ряд */
+        width: 100%; /* На всю ширину */
+        height: auto; /* Автоматическая высота */
+        justify-content: center; /* По центру */
+        gap: 10px;
+        margin: 0; /* Убираем отступы */
+    }
+
+    .string-side-btn {
+        width: 55px; /* Еще меньше кнопки */
+        height: 55px;
+        font-size: 18px; /* Еще меньше шрифт */
+        margin: 0;
+    }
+
+    .center-panel {
+        order: -1; /* Перемещаем центральную панель вверх */
+        gap: 8px;
+        max-width: 100%; /* На всю ширину */
+    }
+
+    .guitar-image {
+        max-width: 100%; /* На всю ширину */
+        height: 50vh; /* Высота 50% окна */
+        margin: 2px 0;
+    }
+
+    /* Вкладки */
+    .tab-btn {
+        padding: 12px 10px; /* Уменьшаем отступы */
+        font-size: 14px; /* Уменьшаем шрифт */
+    }
+
+    /* Аккорды */
+    .chords-controls {
+        flex-direction: column; /* Элементы управления в колонку */
+        align-items: center; /* По центру */
+    }
+
+    .search-input, .category-select, .difficulty-select {
+        width: 100%; /* На всю ширину */
+        max-width: 300px; /* Максимальная ширина */
+    }
+
+    .chords-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Уменьшаем минимальную ширину карточек */
+        gap: 10px; /* Уменьшаем расстояние */
+    }
+
+    .chord-item {
+        padding: 15px; /* Уменьшаем отступы */
+    }
+
+    /* Игра */
+    .game-display {
+        grid-template-columns: 1fr; /* Одна колонка */
+        gap: 15px;
+    }
+
+    .game-controls {
+        flex-direction: column; /* В колонку */
+    }
+
+    .game-mode-select {
+        min-width: 200px; /* Уменьшаем минимальную ширину */
+    }
+
+    .chord-sequence {
+        font-size: 16px; /* Уменьшаем шрифт */
+        gap: 10px;
+    }
+
+    .current-chord {
+        font-size: 36px; /* Уменьшаем размер */
+    }
+
+    .timer {
+        font-size: 24px; /* Уменьшаем размер */
+    }
+
+    /* Модальное окно */
+    .modal-content {
+        padding: 25px; /* Уменьшаем отступы */
+        max-width: 90%; /* Ширина 90% */
+        max-height: 80vh; /* Высота 80% окна */
+    }
+
+    .close-btn {
+        top: 12px; /* Уменьшаем отступ сверху */
+        right: 18px; /* Уменьшаем отступ справа */
+        font-size: 30px; /* Уменьшаем размер */
+        width: 40px;
+        height: 40px;
+    }
+
+    .modal-body {
+        gap: 12px; /* Уменьшаем расстояние */
+    }
+
+    .chord-diagram-img {
+        max-height: 250px; /* Уменьшаем максимальную высоту */
+    }
+
+    .chord-info-hand-container {
+        gap: 12px;
+    }
+
+    .chord-name-section h3 {
+        font-size: 32px; /* Уменьшаем размер */
+    }
+
+    .chord-hand-center-container {
+        width: 60%; /* Увеличиваем ширину до 60% */
+    }
+
+    .chord-hand-center-img {
+        max-height: 120px; /* Уменьшаем высоту */
+    }
+
+    .chord-details {
+        font-size: 14px; /* Уменьшаем шрифт */
+        padding: 0 15px; /* Уменьшаем отступы */
+        max-width: 300px; /* Уменьшаем максимальную ширину */
+    }
+
+    .image-label {
+        font-size: 12px; /* Уменьшаем шрифт подписей */
+    }
+}
+
+/* Адаптивность для экранов до 480px (мобильные телефоны) */
+@media (max-width: 480px) {
+    /* Тюнер */
+    .main-content {
+        gap: 5px; /* Минимальные отступы */
+        padding: 3px 5px;
+    }
+
+    .strings-left, .strings-right {
+        gap: 8px; /* Минимальные отступы между кнопками */
+    }
+
+    .string-side-btn {
+        width: 45px; /* Очень маленькие кнопки */
+        height: 45px;
+        font-size: 16px; /* Маленький шрифт */
+    }
+
+    .guitar-image {
+        height: 45vh; /* Высота 45% окна */
+    }
+
+    .frequency {
+        font-size: 42px; /* Уменьшаем частоту */
+    }
+
+    .note {
+        font-size: 32px; /* Уменьшаем ноту */
+    }
+
+    /* Вкладки */
+    .tab-btn {
+        padding: 10px 8px; /* Минимальные отступы */
+        font-size: 12px; /* Минимальный шрифт */
+    }
+
+    /* Аккорды */
+    .chords-grid {
+        grid-template-columns: repeat(2, 1fr); /* Две колонки фиксированно */
+    }
+
+    .chord-name {
+        font-size: 20px; /* Уменьшаем название аккорда */
+    }
+
+    /* Игра */
+    .game-container {
+        padding: 15px; /* Уменьшаем отступы */
+    }
+
+    .chord-in-sequence {
+        padding: 8px 15px; /* Уменьшаем отступы */
+        font-size: 14px; /* Уменьшаем шрифт */
+    }
+
+    .current-chord {
+        font-size: 28px; /* Еще меньше текущий аккорд */
+    }
+
+    /* Модальное окно */
+    .modal-content {
+        padding: 20px; /* Минимальные отступы */
+        max-width: 95%; /* Почти на всю ширину */
+        max-height: 75vh; /* Высота 75% окна */
+    }
+
+    .close-btn {
+        top: 10px;
+        right: 15px;
+        font-size: 25px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .modal-body {
+        gap: 10px; /* Минимальные отступы */
+    }
+
+    .chord-diagram-img {
+        max-height: 200px; /* Еще меньше изображение */
+        border-width: 1px; /* Тонкая рамка */
+    }
+
+    .chord-info-hand-container {
+        gap: 10px;
+    }
+
+    .chord-name-section h3 {
+        font-size: 28px; /* Уменьшаем заголовок */
+    }
+
+    .chord-hand-center-container {
+        width: 70%; /* Увеличиваем ширину контейнера руки */
+    }
+
+    .chord-hand-center-img {
+        max-height: 100px; /* Уменьшаем изображение руки */
+        border-width: 1px; /* Тонкая рамка */
+    }
+
+    .chord-details {
+        font-size: 12px; /* Минимальный шрифт */
+        padding: 0 10px;
+        max-width: 250px;
+        flex-direction: column; /* Категория и сложность в колонку */
+        gap: 8px;
+    }
+
+    .image-label {
+        font-size: 10px; /* Очень маленькие подписи */
+        margin-top: 4px;
+    }
+
+    .chord-category-modal {
+        padding: 6px 14px; /* Уменьшаем отступы */
+        font-size: 12px; /* Уменьшаем шрифт */
+    }
+
+    .difficulty-dot {
+        width: 10px; /* Уменьшаем точки */
+        height: 10px;
+    }
+}
+
+/* Адаптивность для больших экранов (от 1200px и выше) */
+@media (min-width: 1200px) {
+    .modal-content {
+        max-width: 500px; /* Стандартная ширина */
+    }
+
+    .chord-diagram-img {
+        max-height: 320px; /* Увеличиваем изображения */
+    }
+
+    .chord-hand-center-img {
+        max-height: 150px; /* Увеличиваем изображение руки */
+    }
+}

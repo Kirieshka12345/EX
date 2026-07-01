@@ -1,0 +1,220 @@
+/* tuner.css */
+/* Стили для компонентов тюнера */
+
+/* Инструкция сверху */
+.top-instruction-panel {
+    background: rgba(255, 255, 255, 0.1); /* Полупрозрачный белый фон */
+    border-radius: 0 0 15px 15px; /* Скругление только снизу */
+    padding: 15px 30px; /* Внутренние отступы */
+    text-align: center; /* Текст по центру */
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Полупрозрачная белая рамка */
+    border-top: none; /* Убираем верхнюю рамку */
+    backdrop-filter: blur(10px); /* Размытие фона */
+    margin: 0 auto; /* Центрирование */
+    max-width: 600px; /* Максимальная ширина */
+}
+
+/* Текст инструкции */
+.instruction-text {
+    font-size: 20px; /* Размер шрифта */
+    font-weight: bold; /* Жирное начертание */
+    margin-bottom: 10px; /* Отступ снизу */
+    min-height: 30px; /* Минимальная высота для стабильности */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* По вертикали по центру */
+    justify-content: center; /* По горизонтали по центру */
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); /* Тень текста */
+}
+
+/* Контейнер для стрелок направления */
+.direction-arrows {
+    display: flex; /* Flexbox */
+    justify-content: center; /* По центру */
+    gap: 40px; /* Расстояние между стрелками */
+}
+
+/* Стрелка */
+.arrow {
+    font-size: 18px; /* Размер шрифта */
+    opacity: 0.3; /* Полупрозрачная по умолчанию */
+    transition: all 0.3s ease; /* Плавные анимации */
+    font-weight: bold; /* Жирное */
+    padding: 5px 15px; /* Внутренние отступы */
+    border-radius: 8px; /* Скругление */
+}
+
+/* Активная стрелка */
+.arrow.active {
+    opacity: 1; /* Полностью видимая */
+    transform: scale(1.1); /* Увеличение на 10% */
+}
+
+/* Стрелка вверх активная */
+.arrow.up.active {
+    color: #ffaa00; /* Оранжевый цвет */
+    background: rgba(255, 170, 0, 0.1); /* Полупрозрачный оранжевый фон */
+    text-shadow: 0 0 10px #ffaa00; /* Оранжевое свечение */
+}
+
+/* Стрелка вниз активная */
+.arrow.down.active {
+    color: #ff4444; /* Красный цвет */
+    background: rgba(255, 68, 68, 0.1); /* Полупрозрачный красный фон */
+    text-shadow: 0 0 10px #ff4444; /* Красное свечение */
+}
+
+/* Основной контент */
+.main-content {
+    display: flex; /* Flexbox */
+    height: calc(100vh - 110px - 80px); /* Высота = 100% окна минус высота верхней панели и вкладок */
+    gap: 5px; /* Расстояние между элементами */
+    padding: 5px 10px; /* Внутренние отступы */
+    align-items: center; /* По вертикали по центру */
+    justify-content: center; /* По горизонтали по центру */
+}
+
+/* Боковые кнопки струн */
+.strings-left, .strings-right {
+    display: flex; /* Flexbox */
+    flex-direction: column; /* В колонку */
+    gap: 60px; /* Большое расстояние между кнопками (для соответствия струнам) */
+    width: 80px; /* Фиксированная ширина */
+    height: auto; /* Автоматическая высота */
+    justify-content: center; /* По центру вертикали */
+    align-items: center; /* По центру горизонтали */
+    margin: 0; /* Без отступов */
+    position: relative; /* Относительное позиционирование */
+    z-index: 20; /* Выше чем изображение гитары */
+    padding-top: 60px; /* Отступ сверху */
+}
+
+/* Левая панель - отрицательный отступ справа (для наложения на гитару) */
+.strings-left {
+    margin-right: -80px;
+}
+
+/* Правая панель - отрицательный отступ слева (для наложения на гитару) */
+.strings-right {
+    margin-left: -80px;
+}
+
+/* Кнопка струны */
+.string-side-btn {
+    background: #333; /* Темно-серый фон */
+    color: white; /* Белый текст */
+    border: 2px solid #555; /* Серая рамка */
+    border-radius: 50%; /* Круглая форма */
+    padding: 0; /* Без внутренних отступов */
+    font-size: 24px; /* Размер шрифта */
+    font-weight: bold; /* Жирное */
+    cursor: pointer; /* Указатель */
+    transition: all 0.3s ease; /* Плавные анимации */
+    text-align: center; /* Текст по центру */
+    width: 70px; /* Ширина */
+    height: 70px; /* Высота */
+    display: flex; /* Flexbox для центрирования текста */
+    align-items: center; /* По вертикали */
+    justify-content: center; /* По горизонтали */
+    flex-shrink: 0; /* Запрет на сжатие */
+}
+
+/* Эффект при наведении */
+.string-side-btn:hover {
+    background: #444; /* Чуть светлее */
+    border-color: #666; /* Светлее рамка */
+    transform: scale(1.05); /* Увеличение */
+}
+
+/* Активная струна (выбранная или распознанная) */
+.string-side-btn.active {
+    background: #00ff88; /* Зеленый фон */
+    color: black; /* Черный текст */
+    border-color: #00cc66; /* Темно-зеленая рамка */
+    transform: scale(1.1); /* Увеличение */
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); /* Зеленое свечение */
+}
+
+/* Настроенная струна (с анимацией) */
+.string-side-btn.tuned {
+    background: #4CAF50; /* Зеленый (другой оттенок) */
+    color: black;
+    border-color: #45a049; /* Темно-зеленый */
+    animation: tuned 0.6s ease infinite; /* Бесконечная анимация пульсации */
+    box-shadow: 0 0 25px rgba(76, 175, 80, 0.7); /* Зеленое свечение */
+}
+
+/* Центральная панель */
+.center-panel {
+    display: flex; /* Flexbox */
+    flex-direction: column; /* В колонку */
+    align-items: center; /* По центру горизонтали */
+    justify-content: flex-start; /* Содержимое прижато к верху */
+    height: 100%; /* На всю высоту */
+    width: 700px; /* Фиксированная ширина */
+    margin: 0; /* Без отступов */
+    padding: 0; /* Без внутренних отступов */
+    gap: 5px; /* Расстояние между элементами */
+    position: relative; /* Относительное позиционирование */
+}
+
+/* Дисплей частоты */
+.frequency-display {
+    text-align: center; /* По центру */
+    margin-bottom: 10px; /* Отступ снизу */
+}
+
+/* Контейнер для частоты и Hz */
+.frequency-wrapper {
+    display: flex; /* Flexbox */
+    align-items: baseline; /* Выравнивание по базовой линии текста */
+    justify-content: center; /* По центру */
+    gap: 15px; /* Расстояние между частотой и Hz */
+    margin-bottom: 10px; /* Отступ снизу */
+}
+
+/* Значение частоты */
+.frequency {
+    font-size: 72px; /* Очень крупный шрифт */
+    font-weight: bold; /* Жирный */
+    color: #00ff88; /* Зеленый */
+    text-shadow: 0 2px 10px rgba(0, 255, 136, 0.3); /* Легкое свечение */
+}
+
+/* Метка Hz */
+.hz-label {
+    font-size: 24px; /* Средний размер */
+    color: rgba(255, 255, 255, 0.7); /* Полупрозрачный белый */
+    font-weight: bold; /* Жирный */
+}
+
+/* Название ноты */
+.note {
+    font-size: 56px; /* Крупный шрифт */
+    font-weight: bold; /* Жирный */
+    color: white; /* Белый */
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.3); /* Белое свечение */
+}
+
+/* Картинка гитары */
+.guitar-image {
+    width: 100%; /* На всю ширину родителя */
+    max-width: 900px; /* Максимальная ширина */
+    height: 85vh; /* Высота 85% окна */
+    margin: 10px 0; /* Отступы сверху и снизу */
+    text-align: center; /* Выравнивание по центру */
+    display: flex; /* Flexbox */
+    align-items: center; /* По вертикали по центру */
+    justify-content: center; /* По горизонтали по центру */
+    order: 2; /* Порядок отображения (2 - после чего-то) */
+}
+
+/* Изображение гитары */
+.guitar-img {
+    width: auto; /* Автоматическая ширина */
+    height: 100%; /* Высота 100% контейнера */
+    max-height: 100%; /* Максимальная высота */
+    border-radius: 0; /* Без скругления */
+    box-shadow: none; /* Без тени */
+    object-fit: contain; /* Сохраняем пропорции, вмещаем в контейнер */
+    margin-top: -45px; /* Отрицательный отступ сверху (поднятие вверх) */
+}

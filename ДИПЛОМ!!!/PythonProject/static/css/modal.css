@@ -1,0 +1,437 @@
+/* static/css/modal.css */
+/* Стили для модального окна аккордов */
+
+/* Модальное окно (фон) */
+.chord-modal {
+    position: fixed; /* Фиксированное позиционирование поверх всего */
+    top: 0; /* От верхнего края */
+    left: 0; /* От левого края */
+    width: 100%; /* На всю ширину */
+    height: 100%; /* На всю высоту */
+    background: rgba(0, 0, 0, 0.97); /* Почти черный полупрозрачный фон (97% непрозрачности) */
+    display: none; /* По умолчанию скрыто */
+    align-items: center; /* Выравнивание по вертикали по центру */
+    justify-content: center; /* Выравнивание по горизонтали по центру */
+    z-index: 10000; /* Очень высокий z-index (поверх всего) */
+    backdrop-filter: blur(10px); /* Размытие фона */
+}
+
+/* Содержимое модального окна */
+.modal-content {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d); /* Градиент от темно-серого к чуть светлее */
+    border-radius: 25px; /* Скругление углов */
+    padding: 30px; /* Внутренние отступы */
+    max-width: 500px; /* Максимальная ширина */
+    width: 85%; /* Ширина 85% от родителя */
+    max-height: 85vh; /* Максимальная высота 85% высоты окна */
+    border: 3px solid #00ff88; /* Зеленая рамка */
+    box-shadow: 0 15px 40px rgba(0, 255, 136, 0.3); /* Зеленая тень */
+    position: relative; /* Относительное позиционирование для кнопки закрытия */
+    animation: modalAppear 0.3s ease-out; /* Анимация появления */
+    overflow-y: auto; /* Вертикальная прокрутка при необходимости */
+}
+
+/* Анимация появления модального окна */
+@keyframes modalAppear {
+    from {
+        opacity: 0; /* Начало - прозрачное */
+        transform: scale(0.9) translateY(-30px); /* Уменьшенное и смещенное вверх */
+    }
+    to {
+        opacity: 1; /* Конец - видимое */
+        transform: scale(1) translateY(0); /* Нормальный размер, без смещения */
+    }
+}
+
+/* Кнопка закрытия */
+.close-btn {
+    position: absolute; /* Абсолютное позиционирование относительно .modal-content */
+    top: 15px; /* Отступ сверху */
+    right: 20px; /* Отступ справа */
+    font-size: 35px; /* Размер символа (×) */
+    color: #fff; /* Белый цвет */
+    cursor: pointer; /* Указатель */
+    transition: all 0.3s ease; /* Плавные анимации */
+    background: none; /* Прозрачный фон */
+    border: none; /* Без рамки */
+    width: 45px; /* Ширина */
+    height: 45px; /* Высота */
+    display: flex; /* Flexbox для центрирования символа */
+    align-items: center; /* Выравнивание по вертикали */
+    justify-content: center; /* Выравнивание по горизонтали */
+    border-radius: 50%; /* Круглая форма */
+    z-index: 10001; /* Еще выше, чем у модального окна */
+}
+
+/* Эффект при наведении на кнопку закрытия */
+.close-btn:hover {
+    color: #00ff88; /* Зеленый цвет */
+    background: rgba(255, 255, 255, 0.15); /* Полупрозрачный белый фон */
+    transform: scale(1.1); /* Увеличение на 10% */
+}
+
+/* Тело модального окна */
+.modal-body {
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Элементы в колонку */
+    align-items: center; /* Выравнивание по центру */
+    gap: 15px; /* Расстояние между элементами */
+    margin-top: 15px; /* Отступ сверху */
+    width: 100%; /* На всю ширину */
+}
+
+/* Контейнер для схемы аккорда */
+.chord-diagram-container {
+    width: 100%; /* На всю ширину */
+    text-align: center; /* Выравнивание по центру */
+    margin-bottom: 5px; /* Отступ снизу */
+}
+
+/* Изображение схемы аккорда */
+.chord-diagram-img {
+    max-width: 100%; /* Не шире контейнера */
+    max-height: 300px; /* Максимальная высота */
+    width: auto; /* Автоматическая ширина */
+    height: auto; /* Автоматическая высота */
+    border-radius: 12px; /* Скругление */
+    border: 2px solid #00ff88; /* Зеленая рамка */
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.25); /* Зеленая тень */
+}
+
+/* Новая структура для модального окна (контейнер информации и руки) */
+.chord-info-hand-container {
+    display: flex; /* Flexbox */
+    flex-direction: column; /* В колонку */
+    align-items: center; /* По центру */
+    gap: 15px; /* Расстояние между элементами */
+    width: 100%; /* На всю ширину */
+    margin-top: 5px; /* Отступ сверху */
+}
+
+/* Секция с названием аккорда */
+.chord-name-section {
+    text-align: center; /* По центру */
+    width: 100%; /* На всю ширину */
+}
+
+/* Заголовок с названием аккорда */
+.chord-name-section h3 {
+    color: #00ff88; /* Зеленый */
+    font-size: 36px; /* Крупный шрифт */
+    margin-bottom: 0; /* Без отступа снизу */
+    font-weight: bold; /* Жирный */
+    text-shadow: 0 3px 10px rgba(0, 255, 136, 0.3); /* Зеленое свечение */
+}
+
+/* Контейнер для изображения руки (по центру) */
+.chord-hand-center-container {
+    text-align: center; /* По центру */
+    width: 50%; /* Ширина 50% от родителя */
+    margin: 5px 0; /* Отступы сверху и снизу */
+}
+
+/* Изображение руки */
+.chord-hand-center-img {
+    max-width: 100%; /* Не шире контейнера */
+    max-height: 140px; /* Максимальная высота */
+    width: auto; /* Автоматическая ширина */
+    height: auto; /* Автоматическая высота */
+    border-radius: 10px; /* Скругление */
+    border: 2px solid #00ff88; /* Зеленая рамка */
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2); /* Зеленая тень */
+}
+
+/* Секция с деталями аккорда (категория, сложность) */
+.chord-details-section {
+    text-align: center; /* По центру */
+    width: 100%; /* На всю ширину */
+}
+
+/* Детали аккорда */
+.chord-details {
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Распределение с пространством между */
+    align-items: center; /* По центру вертикали */
+    font-size: 16px; /* Размер шрифта */
+    color: rgba(255, 255, 255, 0.9); /* Почти белый */
+    padding: 0 20px; /* Горизонтальные отступы */
+    max-width: 350px; /* Максимальная ширина */
+    margin: 0 auto; /* Центрирование */
+}
+
+/* Категория аккорда в модальном окне */
+.chord-category-modal {
+    text-transform: capitalize; /* Первая буква заглавная */
+    background: rgba(0, 255, 136, 0.25); /* Полупрозрачный зеленый фон */
+    padding: 8px 18px; /* Внутренние отступы */
+    border-radius: 20px; /* Сильное скругление */
+    border: 2px solid #00ff88; /* Зеленая рамка */
+    font-weight: bold; /* Жирный */
+    font-size: 14px; /* Размер шрифта */
+}
+
+/* Сложность аккорда в модальном окне */
+.chord-difficulty-modal {
+    display: flex; /* Flexbox */
+    gap: 6px; /* Расстояние между точками */
+    align-items: center; /* По центру вертикали */
+}
+
+/* Точка сложности */
+.difficulty-dot {
+    width: 12px; /* Ширина */
+    height: 12px; /* Высота */
+    border-radius: 50%; /* Круглая */
+    background: rgba(255, 255, 255, 0.3); /* Полупрозрачный серый */
+    transition: all 0.3s ease; /* Плавные анимации */
+}
+
+/* Активная точка */
+.difficulty-dot.active {
+    background: #00ff88; /* Зеленый */
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.6); /* Свечение */
+}
+
+/* Подпись под изображением */
+.image-label {
+    margin-top: 6px; /* Отступ сверху */
+    font-size: 14px; /* Размер шрифта */
+    color: #00ff88; /* Зеленый */
+    font-weight: bold; /* Жирный */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* Черная тень */
+}
+
+/* Подпись под схемой аккорда */
+.chord-diagram-container .image-label {
+    font-size: 16px; /* Чуть крупнее */
+}
+
+/* Подпись под изображением руки */
+.chord-hand-center-container .image-label {
+    font-size: 12px; /* Чуть мельче */
+}
+
+/* Модальное окно результатов игры */
+.result-modal {
+    position: fixed; /* Фиксированное */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95); /* Почти черный */
+    display: none; /* Скрыто по умолчанию */
+    align-items: center;
+    justify-content: center;
+    z-index: 10001; /* Очень высокий */
+    backdrop-filter: blur(15px); /* Сильное размытие */
+}
+
+/* Содержимое модального окна результатов */
+.result-content {
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a); /* Градиент */
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    border: 3px solid #00ff88; /* Зеленая рамка */
+    box-shadow: 0 20px 50px rgba(0, 255, 136, 0.3); /* Зеленая тень */
+    text-align: center;
+    animation: resultAppear 0.5s ease-out; /* Анимация появления */
+}
+
+/* Анимация появления результатов */
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px); /* Уменьшенное и смещенное вверх */
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0); /* Нормальное */
+    }
+}
+
+/* Заголовок результатов */
+.result-title {
+    color: #00ff88;
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); /* Свечение */
+}
+
+/* Статистика */
+.result-stats {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Строка статистики */
+.result-stat {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+/* Метка */
+.result-label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Значение */
+.result-value {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* Комментарий */
+.result-comment {
+    font-size: 20px;
+    margin: 25px 0;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+/* Комментарий для мастера (зеленый) */
+.result-comment.master {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 100, 0.3));
+    color: #00ff88;
+    border: 2px solid #00ff88;
+}
+
+/* Комментарий для хорошего результата (желтый) */
+.result-comment.good {
+    background: linear-gradient(135deg, rgba(255, 200, 0, 0.2), rgba(255, 170, 0, 0.3));
+    color: #ffcc00;
+    border: 2px solid #ffcc00;
+}
+
+/* Комментарий для медленного результата (красный) */
+.result-comment.slow {
+    background: linear-gradient(135deg, rgba(255, 100, 100, 0.2), rgba(255, 68, 68, 0.3));
+    color: #ff6b6b;
+    border: 2px solid #ff6b6b;
+}
+
+/* Кнопки действий */
+.result-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Кнопка */
+.result-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    max-width: 200px;
+}
+
+/* Основная кнопка */
+.result-btn.primary {
+    background: #00ff88;
+    color: black;
+}
+
+/* Эффект наведения */
+.result-btn.primary:hover {
+    background: #00cc66;
+    transform: scale(1.05);
+}
+
+/* Вторичная кнопка */
+.result-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid #555;
+}
+
+/* Эффект наведения */
+.result-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #777;
+}
+
+/* Адаптивность для модального окна результатов */
+@media (max-width: 768px) {
+    .result-content {
+        padding: 30px 25px;
+        max-width: 90%;
+    }
+
+    .result-title {
+        font-size: 28px;
+    }
+
+    .result-stat {
+        font-size: 16px;
+    }
+
+    .result-comment {
+        font-size: 18px;
+    }
+
+    .result-actions {
+        flex-direction: column; /* Кнопки в колонку */
+        align-items: center;
+    }
+
+    .result-btn {
+        width: 100%;
+        max-width: none; /* Убираем ограничение ширины */
+    }
+}
+
+/* Адаптивность для маленьких экранов */
+@media (max-width: 480px) {
+    .result-content {
+        padding: 25px 20px;
+        max-width: 95%;
+    }
+
+    .result-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .result-stats {
+        padding: 15px;
+    }
+
+    .result-stat {
+        font-size: 14px;
+        margin: 10px 0;
+    }
+
+    .result-comment {
+        font-size: 16px;
+        margin: 20px 0;
+        padding: 12px;
+    }
+}
+
+/* Плавное появление изображений при загрузке */
+.chord-diagram-img, .chord-hand-center-img {
+    transition: opacity 0.3s ease-in-out; /* Плавное изменение прозрачности */
+}
+
+/* Состояние загрузки - прозрачное */
+.chord-diagram-img.loading, .chord-hand-center-img.loading {
+    opacity: 0;
+}
+
+/* Состояние загружено - видимое */
+.chord-diagram-img.loaded, .chord-hand-center-img.loaded {
+    opacity: 1;
+}
